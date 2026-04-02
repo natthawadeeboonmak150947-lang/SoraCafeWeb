@@ -1,0 +1,433 @@
+<html>
+
+<head>
+    <title>Assignment 13-12-2025</title>
+    <!-- <style>
+        @media (min-width: 992px) and   (max-width: 1200px) {
+            .test-div {
+                height: 200px;
+                width:200px;
+                background-color: red;
+            }
+        }
+        @media (max-width: 992px) {
+            .test-div {
+                height: 200px;
+                width:200px;
+                background-color: yellow;
+            }
+        }
+    </style> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <style>
+    .subtitle {
+            text-align: center;
+            margin: 0 auto 48px auto;
+            display: block;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body .btn {
+            margin-top: auto;
+        }
+    body {
+        background-color: #fff2e6;
+        font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+    }
+
+    h1 {
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* Card */
+    .card {
+        border: none;
+        border-radius: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background-color: #ffffff;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    .card-img-top {
+        border-top-left-radius: 16px;
+        border-top-right-radius: 16px;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    /* Category badge */
+    .badge {
+        background-color: #8fae9e;
+        font-weight: 400;
+    }
+
+    /* Price */
+    .text-success {
+        color: #2f6f55 !important;
+        font-weight: 600;
+    }
+
+    /* Button */
+    .btn-danger {
+        background-color: #c94c4c;
+        border: none;
+        border-radius: 12px;
+    }
+
+    .btn-danger:hover {
+        background-color: #b03a3a;
+    }
+
+    .btn-primary {
+        background-color: #4f7c6b;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background-color: #3f6657;
+    }
+
+    /* Form */
+    .form-control, .form-select {
+        border-radius: 12px;
+    }
+
+    /* Section spacing */
+    .container {
+        max-width: 1200px;
+    }
+    </style>
+
+
+    
+    <script type="text/javascript">
+    var products = [
+        {
+            name: "Matcha Tiramisu",
+            price: 79,
+            category: "Desserts",
+            description: "Layers of creamy mascarpone infused with premium matcha green tea powder and ladyfingers",
+            image: "images/01.jpg"
+        },
+        {
+            name: "Strawberry Mochi",
+            price: 45,
+            category: "Desserts",
+            description: "Soft, chewy rice cake stuffed with sweet red bean paste and a whole fresh strawberry",
+            image: "images/02.jpg"
+        },
+        {
+            name: "Mizu Shingen Mochi",
+            price: 59,
+            category: "Desserts",
+            description: "A delicate, transparent jelly cake served with roasted soybean powder and dark brown sugar syrup",
+            image: "images/03.jpg"
+        },
+        {
+            name: "Black Sesame Cheesecake",
+            price: 75,
+            category: "Desserts",
+            description: "Rich and velvety cheesecake featuring the nutty, earthy aroma of toasted black sesame seeds",
+            image: "images/04.webp"
+        },
+        {
+            name: "Soufflé Pancakes",
+            price: 89,
+            category: "Desserts",
+            description: "Incredibly light, airy, and fluffy pancakes served with whipped cream and maple syrup",
+            image: "images/05.webp"
+        },
+        {
+            name: "Taiyaki with Custard",
+            price: 45,
+            category: "Desserts",
+            description: "Fish-shaped waffle cake with a crisp exterior and warm, creamy vanilla custard filling",
+            image: "images/06.jpg"
+        },
+        {
+            name: "Warabi Mochi",
+            price: 69,
+            category: "Desserts",
+            description: "Jelly-like mochi coated in kinako (soybean flour), offering a refreshing and melt-in-your-mouth texture",
+            image: "images/07.jpg"
+        },
+        {
+            name: "Hojicha Pudding",
+            price: 44,
+            category: "Desserts",
+            description: "Silky smooth roasted green tea pudding with a deep, smoky flavor and caramel undertone",
+            image: "images/08.webp"
+        },
+        {
+            name: "Anmitsu Bowl",
+            price: 55,
+            category: "Desserts",
+            description: "Traditional dessert with agar jelly, sweet red bean paste, seasonal fruits, and dango pearls",
+            image: "images/09.jpg"
+        },
+        {
+            name: "Iced Matcha Latte",
+            price: 109,
+            category: "Drinks",
+            description: "High-quality whisked matcha combined with chilled milk for a smooth, earthy, and creamy refreshment",
+            image: "images/10.jpg"
+        },
+        {
+            name: "Hojicha Caramel Latte",
+            price: 85,
+            category: "Drinks",
+            description: "Roasted green tea with a hint of caramel, providing a cozy, nutty, and smoky aroma",
+            image: "images/11.webp"
+        },
+        {
+            name: "Sakura Blossom Soda",
+            price: 79,
+            category: "Drinks",
+            description: "A sparkling, floral drink infused with salted cherry blossoms and a touch of sweet syrup",
+            image: "images/12.jpg"
+        },
+        {
+            name: "Yuzu Honey Sparkler",
+            price: 59,
+            category: "Drinks",
+            description: "Refreshing soda mixed with Japanese yuzu citrus and honey for a zesty, uplifting kick",
+            image: "images/13.jpg"
+        },
+        {
+            name: "Genmaicha Cold Brew",
+            price: 65,
+            category: "Drinks",
+            description: "Cool and refreshing green tea blended with roasted brown rice for a unique popcorn-like aroma",
+            image: "images/14.jpg"
+        },
+        {
+            name: "Kuromitsu Soy Milk Latte",
+            price: 89,
+            category: "Drinks",
+            description: "Creamy soy milk sweetened with traditional Japanese black sugar syrup for a rich, healthy treat",
+            image: "images/15.jpg"
+        },
+        
+    ];
+
+    function addToCart() {
+        var myModal = new bootstrap.Modal(document.getElementById('sample-modal'));
+        myModal.show();
+    }
+
+    function searchProduct() {
+        var container = document.getElementById("product-list");
+        container.innerHTML = "";
+
+        var keyword = document.getElementById("input-keyword").value.toLowerCase();
+        var category = document.getElementById("input-category").value;
+
+        var filteredProducts = [];
+
+        for (var i = 0; i < products.length; i++) {
+            var product = products[i];
+
+            var matchName = product.name.toLowerCase().indexOf(keyword) > -1;
+            var matchCategory = (category === "" || product.category === category);
+
+            if (matchName && matchCategory) {
+                filteredProducts.push(product);
+            }
+        }
+
+        if (filteredProducts.length === 0) {
+            var toast = new bootstrap.Toast(document.getElementById('toast-container'));
+            toast.show();
+            return;
+        }
+
+        for (var i = 0; i < filteredProducts.length; i++) {
+            var product = filteredProducts[i];
+
+            var itemTemplate = `
+                <div class="col-12 col-md-6 col-xl-2 p-2">
+                    <div class="card shadow-sm h-100">
+                        <img src="${product.image}" class="card-img-top" />
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">${product.category}</span>
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text text-muted">${product.description}</p>
+                            <h6 class="text-success">THB ${product.price}</h6>
+                            <a href="#" class="btn btn-danger w-100" onclick="addToCart()">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += itemTemplate;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        searchProduct();
+    });
+    </script>
+
+    
+</head>
+
+<body>
+
+    <div class="container my-4">
+        <h1 class="text-center mb-4">Sora Café ☁️</h1>
+    
+        <div class="row">
+            <div class="row mb-3">
+                <div class="col-md-4 mb-2">
+                    <select class="form-select" id="input-category">
+                        <option value="">All Categories</option>
+                        <option value="Desserts">Desserts</option>
+                        <option value="Drinks">Drinks</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <input type="text" class="form-control" id="input-keyword" placeholder="Search Desserts Or Drinks Name..." />
+                </div>
+                
+            <div class="col-md-2">
+                <button class="btn btn-primary w-100" onclick="searchProduct()">Search</button>
+            </div>
+        </div>
+        </div>
+        <div class="row" id="product-list">
+
+        </div>
+    </div>
+
+    <!-- Toast Example -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast" role="alert" id="toast-container">
+            <div class="toast-header">
+                <h5>Alert!</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Product not found.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Example-->
+    <div class="modal fade" id="sample-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure to do this?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" 
+                            data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" 
+                            data-bs-dismiss="modal">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <div class="test-div" ">
+        Media Query Sample
+    </div> -->
+
+    <!-- Grid System Sample-->
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-md-4 col-lg-12 p-3">
+                <div class="card shadow-sm">
+                    <div class="row">
+                        <div class="col-md-12 col-lg-4">
+                            <img src="images/05.webp" class="card-img-top" />
+                        </div>
+                        <div class="col-md-12 col-lg-8">
+                            <div class="card-body">
+                                <h5 class="card-title">Card titleProduct 015</h5>
+                                <p class="card-text text-muted">
+                                    My product 01
+                                </p>
+                                <h6 class="text-success">THB 75</h6>
+                                <a href="#" class="btn btn-danger"> Add to Cart </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Sample-->
+        <div class="row">
+            <div class="col-12">
+                <h2>Form sample</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <form>
+                    <div class="mb-3">
+                        <label for "input-name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="input-name" placeholder="Your name" />
+                    </div>
+                    <div class="mb-3">
+                        <label for "input-address" class="form-label">Address</label>
+                        <input type="text" class="form-control" id="input-address" placeholder="Your address" />
+                    </div>
+                    <div class="mb-3">
+                        <label for "input-province" class="form-label">Province</label>
+                        <select class="form-select" id="input-provinces">
+                            <option value="">-- Please select --</option>
+                            <option value="bk">Bangkok</option>
+                            <option value="pt">Pathumthani</option>
+                            <option value="nt">Nonthaburi</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for "input-number" class="form-label">Number</label>
+                        <input type="text" class="form-control" id="input-number" placeholder="Your number" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Delivery</label>
+                        <p></p>
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" id="Delivery-Express" value="Express" />
+                        <label for="Delivery-Express" class="form-check-label">
+                            Express
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" id="Delivery-Normal" value="Normal" />
+                    <label for="Delivery-Normal" class="form-check-label">
+                        Normal
+                    </label>
+                    <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" id="Delivery-Pick up at the store" value="Pick up at the store" />
+                    <label for="Delivery-Pick up at the store" class="form-check-label">
+                        Pick up at the store
+                    </label>
+            </div>
+        </div>
+        </form>
+    </div>
+    </div>
+    </div>
+</body>
+
+</html>
